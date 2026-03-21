@@ -1,23 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EventHub - Dark Theme</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
 
 <style>
 body{
-    background-color:#121212;
+    background-color:#d4d0d0;
     color:#e4e4e4;
     font-family:'Segoe UI',sans-serif;
 }
 
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
 /* Navbar */
 .navbar{
-    background:#1f1f1f;
+    background:#0b0808;
     box-shadow:0 2px 10px rgba(0,0,0,0.6);
 }
 .logo-box{
@@ -39,12 +44,12 @@ body{
     transition:0.3s;
 }
 .nav-btn:hover{
-    background:#3a3a3a;
+    background:#b3aeae;
 }
 
 /* Hero */
 .hero{
-    background:linear-gradient(180deg,#1c1c1c,#121212);
+    background:linear-gradient(180deg,#e9e4e4,#161313);
     padding:100px 0;
     text-align:center;
 }
@@ -92,8 +97,8 @@ body{
 
 /* Event Cards */
 .event-card{
-    background:#1f1f1f;
-    color:white;
+    background:#dfdbdb;
+    color:rgb(20, 10, 10);
     border:none;
     border-radius:15px;
     box-shadow:0 5px 20px rgba(0,0,0,0.6);
@@ -105,7 +110,7 @@ body{
 
 /* Category */
 .category-box{
-    background:#1f1f1f;
+    background:#968f8f;
     border-radius:15px;
     padding:25px;
     text-align:center;
@@ -119,7 +124,7 @@ body{
 /* Stats */
 .stats{
     background:linear-gradient(90deg,#4b45c4,#6a4cff);
-    color:white;
+    color:rgb(20, 9, 9);
     padding:60px 0;
     text-align:center;
 }
@@ -137,6 +142,105 @@ footer a{
 footer a:hover{
     color:white;
 }
+
+/* Get In Touch */
+.contact-section{
+    background:#f5f5f5;
+    color:#222;
+    padding:80px 0;
+}
+.contact-card{
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+.contact-card h3{
+    font-weight:600;
+}
+.contact-card .form-control{
+    border-radius:10px;
+    margin-bottom:15px;
+}
+.contact-image{
+    position:relative;
+    text-align:center;
+}
+.contact-image .circle-bg{
+    width:280px;
+    height:280px;
+    background:#dcdcdc;
+    border-radius:50%;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:0;
+}
+.contact-image img{
+    width:320px;
+    border-radius:20px;
+    position:relative;
+    z-index:1;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* About Us Section - Light Theme with image left, text right */
+.about-section {
+    background: #ffffff;
+    color: #222222;
+    padding: 80px 0;
+}
+.about-section .container {
+    max-width: 1140px;
+}
+.about-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+.about-image {
+    flex: 1 1 45%;
+    max-width: 45%;
+}
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    object-fit: cover;
+    height: 350px;
+}
+.about-text {
+    flex: 1 1 45%;
+    max-width: 45%;
+    text-align: right;
+}
+.about-text h3 {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.about-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444444;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column;
+    }
+    .about-image, .about-text {
+        max-width: 100%;
+        flex: 1 1 100%;
+        text-align: center !important;
+    }
+    .about-text p {
+        color: #222;
+    }
+}
 </style>
 </head>
 
@@ -148,7 +252,7 @@ footer a:hover{
 
 <div class="d-flex align-items-center">
 <div class="logo-box">
-<img src="https://tse2.mm.bing.net/th/id/OIP.pVEIvmg1TZQwpdEbPOWgmgAAAA?pid=Api&P=0&h=180" alt="Logo">
+<img src="https://tse2.mm.bing.net/th/id/OIP.pVEIvmg1TZQwpdEbPOWgmgAAAA?pid=Api&P=0&h=180" alt="Logo" />
 </div>
 <strong class="text-white">EventHub</strong>
 </div>
@@ -159,10 +263,10 @@ footer a:hover{
 
 <div class="collapse navbar-collapse" id="navmenu">
 <ul class="navbar-nav ms-auto align-items-lg-center">
-<li class="nav-item"><a class="btn nav-btn ms-2 px-4 rounded-pill" href="#">Events</a></li>
-<li class="nav-item"><a class="btn nav-btn ms-2 px-4 rounded-pill" href="#">Browse</a></li>
-<li class="nav-item"><a class="btn nav-btn ms-2 px-4 rounded-pill" href="#">Create Event</a></li>
-<li class="nav-item"><a class="btn nav-btn ms-2 px-4 rounded-pill" href="#">About Us</a></li>
+
+<li class="nav-item"><a class="btn nav-btn ms-2 px-4 rounded-pill" href="#browse-section">Browse</a></li>
+
+<li class="nav-item"><a class="btn nav-btn ms-2 px-4 rounded-pill" href="#about-us-section">About Us</a></li>
 
 <!-- LOGIN BUTTON -->
 <li class="nav-item">
@@ -187,8 +291,8 @@ footer a:hover{
 <div class="row justify-content-center mt-4">
 <div class="col-md-8">
 <div class="search-box d-flex align-items-center">
-<input type="text" class="form-control border-0" placeholder="Location">
-<input type="date" class="form-control border-0">
+<input type="text" class="form-control border-0" placeholder="Location" />
+<input type="date" class="form-control border-0" />
 <button class="btn btn-primary rounded-pill px-4">
 <i class="bi bi-search"></i> Search
 </button>
@@ -207,21 +311,21 @@ footer a:hover{
 </div>
 <div class="carousel-inner">
 <div class="carousel-item active">
-<img src="https://venuehub.pk/wp-content/uploads/IMG_20220608_161137_923-scaled.jpg" class="d-block w-100">
+<img src="https://venuehub.pk/wp-content/uploads/IMG_20220608_161137_923-scaled.jpg" class="d-block w-100" />
 <div class="carousel-caption">
 <h3>Wedding Events</h3>
 <p>Explore the future with your Dream Partner</p>
 </div>
 </div>
 <div class="carousel-item">
-<img src="https://a.cdn-hotels.com/gdcs/production109/d1730/0e79ce94-530b-408e-af0f-6550f61d621c.jpg" class="d-block w-100">
+<img src="https://a.cdn-hotels.com/gdcs/production109/d1730/0e79ce94-530b-408e-af0f-6550f61d621c.jpg" class="d-block w-100" />
 <div class="carousel-caption">
 <h3>Music Festivals</h3>
 <p>Feel the rhythm of live performances</p>
 </div>
 </div>
 <div class="carousel-item">
-<img src="https://png.pngtree.com/background/20211215/original/pngtree-luxury-award-ceremony-banner-background-picture-image_1471394.jpg" class="d-block w-100">
+<img src="https://png.pngtree.com/background/20211215/original/pngtree-luxury-award-ceremony-banner-background-picture-image_1471394.jpg" class="d-block w-100" />
 <div class="carousel-caption">
 <h3>Award Ceremony</h3>
 <p>Learn, connect and grow</p>
@@ -237,7 +341,7 @@ footer a:hover{
 </div>
 
 <!-- Upcoming Events -->
-<section class="py-5">
+<section class="py-5" id="browse-section">
 <div class="container">
 <div class="d-flex justify-content-between mb-4">
 <h3>Upcoming Events</h3>
@@ -248,11 +352,11 @@ footer a:hover{
 <!-- Event 1 -->
 <div class="col-md-4">
 <div class="card event-card">
-<img src="https://img.freepik.com/premium-photo/digital-marketing-masterclass_1029473-216874.jpg" class="card-img-top">
+<img src="https://img.freepik.com/premium-photo/digital-marketing-masterclass_1029473-216874.jpg" class="card-img-top" />
 <div class="card-body">
 <span class="badge bg-success mb-2">Workshop</span>
 <h5>Digital Marketing Masterclass 2024</h5>
-<p class="text-secondary">Dec 15, 2025 · 2:00 PM<br>New York, NY</p>
+<p class="text-secondary">Dec 15, 2025 · 2:00 PM<br />New York, NY</p>
 <div class="d-flex justify-content-between">
 <span>$490</span>
 <button class="btn btn-sm btn-primary">Register</button>
@@ -264,11 +368,11 @@ footer a:hover{
 <!-- Event 2 -->
 <div class="col-md-4">
 <div class="card event-card">
-<img src="https://droomdroom.com/wp-content/uploads/2023/05/Tech-Summit-23.jpg" class="card-img-top">
+<img src="https://droomdroom.com/wp-content/uploads/2023/05/Tech-Summit-23.jpg" class="card-img-top" />
 <div class="card-body">
 <span class="badge bg-warning text-dark mb-2">Conference</span>
 <h5>Tech Innovation Summit 2024</h5>
-<p class="text-secondary">Dec 20, 2024 · 9:00 AM<br>San Francisco, CA</p>
+<p class="text-secondary">Dec 20, 2024 · 9:00 AM<br />San Francisco, CA</p>
 <div class="d-flex justify-content-between">
 <span>$299</span>
 <button class="btn btn-sm btn-primary">Register</button>
@@ -280,11 +384,11 @@ footer a:hover{
 <!-- Event 3 -->
 <div class="col-md-4">
 <div class="card event-card">
-<img src="https://thumbs.dreamstime.com/b/alfredo-rodriguez-trio-live-stage-manggha-museum-japanese-art-technology-summer-jazz-festival-krakow-cracow-120040381.jpg" class="card-img-top">
+<img src="https://thumbs.dreamstime.com/b/alfredo-rodriguez-trio-live-stage-manggha-museum-japanese-art-technology-summer-jazz-festival-krakow-cracow-120040381.jpg" class="card-img-top" />
 <div class="card-body">
 <span class="badge bg-danger mb-2">Music</span>
 <h5>Summer Jazz Festival 2024</h5>
-<p class="text-secondary">Dec 22, 2024 · 7:00 PM<br>Austin, TX</p>
+<p class="text-secondary">Dec 22, 2024 · 7:00 PM<br />Austin, TX</p>
 <div class="d-flex justify-content-between">
 <span>$75</span>
 <button class="btn btn-sm btn-primary">Register</button>
@@ -307,6 +411,56 @@ footer a:hover{
 <div class="col-md-2"><div class="category-box"><i class="bi bi-heart-pulse fs-2 text-primary"></i><p class="mt-2">Health</p></div></div>
 <div class="col-md-2"><div class="category-box"><i class="bi bi-trophy fs-2 text-primary"></i><p class="mt-2">Sports</p></div></div>
 <div class="col-md-2"><div class="category-box"><i class="bi bi-palette fs-2 text-primary"></i><p class="mt-2">Arts</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- Get In Touch -->
+<section class="contact-section" id="get-in-touch-section">
+<div class="container">
+<div class="row align-items-center">
+
+<!-- Left Form -->
+<div class="col-md-6">
+<div class="contact-card">
+<h3 class="mb-3">Get in Touch</h3>
+<p class="text-muted mb-4">Have questions or need help? Send us a message and we’ll get back to you quickly.</p>
+
+<form>
+<input type="text" class="form-control" placeholder="Your Name" />
+<input type="email" class="form-control" placeholder="Your Email" />
+<textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+<button class="btn btn-primary w-100 mt-3">Send Message</button>
+</form>
+
+</div>
+</div>
+
+<!-- Right Image -->
+<div class="col-md-6">
+<div class="contact-image">
+<div class="circle-bg"></div>
+<img src="https://thumbs.dreamstime.com/b/logo-get-touch-section-blending-abstract-handshake-digital-elements-to-convey-modern-friendly-logo-get-touch-306244368.jpg" alt="Contact Image" />
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- About Us -->
+<section class="about-section" id="about-us-section">
+<div class="container">
+<div class="about-content">
+  <div class="about-image">
+    <img src="https://www.uniformmart.net/wp-content/uploads/2019/10/about.png" alt="About Us Image" />
+  </div>
+  <div class="about-text">
+    <center><h2>About Us</h2></center>
+    <p>
+      EventHub is your go-to platform for discovering and organizing amazing events near you. Our mission is to connect communities through memorable experiences, whether it's music festivals, workshops, conferences, or local gatherings. We believe in fostering connections and helping you make the most of your time by providing the best event listings and tools to create your own.
+    </p>
+  </div>
 </div>
 </div>
 </section>

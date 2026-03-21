@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Browse Events - EventHub</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(135deg,#0f0f0f,#1a1a2e);
+color:white;
+font-family:'Segoe UI',sans-serif;
+}
+
+/* HEADER */
+
+.navbar{
+background:#1e1e2f;
+box-shadow:0 2px 10px rgba(0,0,0,0.6);
+}
+
+.navbar-brand img{
+height:32px;
+margin-right:8px;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+height:100%;
+width:250px;
+position:fixed;
+top:0;
+left:-250px;
+background:#181828;
+padding-top:60px;
+transition:0.3s;
+z-index:1000;
+box-shadow:4px 0 15px rgba(0,0,0,0.6);
+}
+
+.sidebar a{
+display:block;
+padding:14px 25px;
+color:#ccc;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#2c2c45;
+color:white;
+padding-left:35px;
+}
+
+.close-btn{
+position:absolute;
+top:15px;
+right:20px;
+font-size:22px;
+cursor:pointer;
+}
+
+/* EVENT CARD */
+
+.event-card{
+background:#1e1e2f;
+border-radius:15px;
+overflow:hidden;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
+.event-card:hover{
+transform:translateY(-5px);
+}
+
+.event-card img{
+height:180px;
+object-fit:cover;
+}
+
+.event-content{
+padding:20px;
+}
+
+/* FOOTER */
+
+.footer{
+background:#000;
+padding:60px 0;
+margin-top:80px;
+}
+
+.footer h5,.footer h6{
+color:white;
+}
+
+.footer p{
+color:#aaa;
+}
+
+.footer a{
+display:block;
+color:#ccc;
+text-decoration:none;
+margin-bottom:8px;
+}
+
+.footer a:hover{
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<nav class="navbar navbar-expand-lg">
+
+<div class="container-fluid">
+
+<button class="btn btn-outline-light me-3" onclick="toggleSidebar()">
+<i class="fa fa-bars"></i>
+</button>
+
+<a class="navbar-brand d-flex align-items-center" href="userdashboard.html">
+
+<img src="https://tse2.mm.bing.net/th/id/OIP.pVEIvmg1TZQwpdEbPOWgmgAAAA?pid=Api&P=0&h=180">
+
+<span class="text-white">EventHub</span>
+
+</a>
+
+</div>
+
+</nav>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+<span class="close-btn text-white" onclick="toggleSidebar()">✖</span>
+
+<a href="userdashboard.html"><i class="fa fa-chart-line me-2"></i> Dashboard</a>
+
+<a href="viewprofile.html"><i class="fa fa-user me-2"></i> View Profile</a>
+
+<a href="browse_event.html"><i class="fa fa-compass me-2"></i> Browse Events</a>
+
+<a href="Regiesterevent.html"><i class="fa fa-ticket me-2"></i> Registered Events</a>
+
+<a href="mybooking.html"><i class="fa fa-book me-2"></i> My Bookings</a>
+
+<a href="logout.html"><i class="fa fa-sign-out-alt me-2"></i> Logout</a>
+
+</div>
+
+<!-- EVENTS SECTION -->
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-5">
+<i class="fa fa-calendar me-2"></i>Browse Events
+</h2>
+
+<div class="row g-4">
+
+<!-- EVENT 1 -->
+
+<div class="col-md-4">
+
+<div class="event-card">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+
+<div class="event-content">
+
+<h5>Tech Conference 2024</h5>
+
+<p>Learn about the latest trends in AI, Web Development and Cyber Security.</p>
+
+<p><i class="fa fa-location-dot"></i> Mumbai</p>
+
+<p><i class="fa fa-calendar"></i> 20 Dec 2024</p>
+
+<a href="event_register.html" class="btn btn-primary w-100">
+Register
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- EVENT 2 -->
+
+<div class="col-md-4">
+
+<div class="event-card">
+
+<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063">
+
+<div class="event-content">
+
+<h5>Music Festival</h5>
+
+<p>Enjoy a night full of live performances from top artists.</p>
+
+<p><i class="fa fa-location-dot"></i> Delhi</p>
+
+<p><i class="fa fa-calendar"></i> 5 Jan 2025</p>
+
+<a href="event_register.html" class="btn btn-primary w-100">
+Register
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- EVENT 3 -->
+
+<div class="col-md-4">
+
+<div class="event-card">
+
+<img src="https://images.unsplash.com/photo-1556761175-b413da4baf72">
+
+<div class="event-content">
+
+<h5>Startup Meetup</h5>
+
+<p>Network with entrepreneurs, investors and startup founders.</p>
+
+<p><i class="fa fa-location-dot"></i> Bangalore</p>
+
+<p><i class="fa fa-calendar"></i> 10 Feb 2025</p>
+
+<a href="event_register.html" class="btn btn-primary w-100">
+Register
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4">
+<h5>EventHub</h5>
+<p>Connecting people through unforgettable experiences.</p>
+</div>
+
+<div class="col-md-3">
+<h6>Company</h6>
+<a href="#">About</a>
+<a href="#">Careers</a>
+</div>
+
+<div class="col-md-3">
+<h6>Support</h6>
+<a href="#">Help Center</a>
+<a href="#">Contact</a>
+</div>
+
+<div class="col-md-2 text-md-end">
+<p>© 2024 EventHub</p>
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+function toggleSidebar(){
+
+let sidebar=document.getElementById("sidebar");
+
+if(sidebar.style.left==="0px"){
+sidebar.style.left="-250px";
+}
+else{
+sidebar.style.left="0px";
+}
+
+}
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Event Details - EventHub</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(135deg,#0f0f0f,#1a1a2e);
+color:white;
+font-family:'Segoe UI',sans-serif;
+}
+
+/* HEADER */
+
+.navbar{
+background:#1e1e2f;
+box-shadow:0 2px 10px rgba(0,0,0,0.6);
+}
+
+.navbar-brand img{
+height:32px;
+margin-right:8px;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+height:100%;
+width:250px;
+position:fixed;
+top:0;
+left:-250px;
+background:#181828;
+padding-top:60px;
+transition:0.3s;
+z-index:1000;
+box-shadow:4px 0 15px rgba(0,0,0,0.6);
+}
+
+.sidebar a{
+display:block;
+padding:14px 25px;
+color:#ccc;
+text-decoration:none;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:#2c2c45;
+color:white;
+padding-left:35px;
+}
+
+.close-btn{
+position:absolute;
+top:15px;
+right:20px;
+font-size:22px;
+cursor:pointer;
+}
+
+/* MAIN */
+
+.main{
+padding:40px;
+}
+
+/* EVENT IMAGE */
+
+.event-img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:12px;
+box-shadow:0 10px 20px rgba(0,0,0,0.6);
+}
+
+/* CARD */
+
+.detail-card{
+background:#1e1e2f;
+border-radius:12px;
+padding:25px;
+box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* BUTTON */
+
+.btn-custom{
+background:#6c5ce7;
+border:none;
+}
+
+.btn-custom:hover{
+background:#5848d6;
+}
+
+/* FOOTER */
+
+.footer{
+background:#000;
+padding:60px 0;
+margin-top:80px;
+}
+
+.footer h5,.footer h6{
+color:white;
+}
+
+.footer p{
+color:#aaa;
+}
+
+.footer a{
+display:block;
+color:#ccc;
+text-decoration:none;
+margin-bottom:8px;
+}
+
+.footer a:hover{
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<nav class="navbar navbar-expand-lg">
+
+<div class="container-fluid">
+
+<button class="btn btn-outline-light me-3" onclick="toggleSidebar()">
+<i class="fa fa-bars"></i>
+</button>
+
+<a class="navbar-brand d-flex align-items-center" href="userdashboard.html">
+
+<img src="https://tse2.mm.bing.net/th/id/OIP.pVEIvmg1TZQwpdEbPOWgmgAAAA?pid=Api&P=0&h=180">
+
+<span class="text-white">EventHub</span>
+
+</a>
+
+</div>
+
+</nav>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+<span class="close-btn text-white" onclick="toggleSidebar()">✖</span>
+
+<a href="userdashboard.html"><i class="fa fa-chart-line me-2"></i> Dashboard</a>
+
+<a href="viewprofile.html"><i class="fa fa-user me-2"></i> View Profile</a>
+
+<a href="browse_event.html"><i class="fa fa-compass me-2"></i> Browse Events</a>
+
+<a href="Regiesterevent.html"><i class="fa fa-ticket me-2"></i> Registered Events</a>
+
+<a href="mybooking.html"><i class="fa fa-book me-2"></i> My Bookings</a>
+
+<a href="logout.html"><i class="fa fa-sign-out-alt me-2"></i> Logout</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main container">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678" class="event-img">
+
+</div>
+
+<div class="col-md-6">
+
+<div class="detail-card">
+
+<h2>Digital Marketing Summit</h2>
+
+<p class="text-muted">Category: Business</p>
+
+<hr>
+
+<p>
+Join the biggest Digital Marketing Summit where industry experts
+share the latest trends in SEO, Social Media Marketing,
+Content Strategy, and Online Advertising.
+</p>
+
+<p><i class="fa fa-calendar me-2"></i> Date: 15 January 2025</p>
+
+<p><i class="fa fa-clock me-2"></i> Time: 10:00 AM</p>
+
+<p><i class="fa fa-location-dot me-2"></i> Location: Mumbai Convention Center</p>
+
+<p><i class="fa fa-users me-2"></i> Seats Available: 120</p>
+
+<p><i class="fa fa-money-bill me-2"></i> Price: ₹499</p>
+
+<div class="mt-4">
+
+<a href="event_register.html" class="btn btn-custom me-2">
+<i class="fa fa-ticket"></i> Register Now
+</a>
+
+<a href="userdashboard.html" class="btn btn-outline-light">
+Back to Dashboard
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4">
+<h5>EventHub</h5>
+<p>Connecting people through unforgettable experiences.</p>
+</div>
+
+<div class="col-md-3">
+<h6>Company</h6>
+<a href="#">About</a>
+<a href="#">Careers</a>
+</div>
+
+<div class="col-md-3">
+<h6>Support</h6>
+<a href="#">Help Center</a>
+<a href="#">Contact</a>
+</div>
+
+<div class="col-md-2 text-md-end">
+<p>© 2024 EventHub</p>
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+function toggleSidebar(){
+
+let sidebar=document.getElementById("sidebar");
+
+if(sidebar.style.left==="0px"){
+sidebar.style.left="-250px";
+}
+else{
+sidebar.style.left="0px";
+}
+
+}
+
+</script>
+
+</body>
+</html>
