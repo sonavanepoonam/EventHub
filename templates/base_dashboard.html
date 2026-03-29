@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}EventHub{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+    --bg: #0f1220;
+    --surface: #181c30;
+    --text: #f7f8fc;
+    --muted: #b3b8d0;
+    --accent: #6a4cff;
+    --accent-2: #8a73ff;
+}
+body {
+    background: linear-gradient(135deg, #0a0c14, #151a2d);
+    color: var(--text);
+    font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+}
+.navbar {
+    background: rgba(12, 15, 28, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.navbar-brand,
+.nav-link {
+    color: var(--text) !important;
+}
+.nav-link.active {
+    font-weight: 600;
+}
+.page-shell {
+    padding: 32px 0 56px;
+}
+.stat-card,
+.table-card,
+.content-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 22px;
+    height: 100%;
+}
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+.text-muted {
+    color: var(--muted) !important;
+}
+.event-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    overflow: hidden;
+}
+.event-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.event-card-body {
+    padding: 20px;
+}
+.badge-soft {
+    background: rgba(106, 76, 255, 0.18);
+    color: #d8d1ff;
+    border: 1px solid rgba(138, 115, 255, 0.35);
+}
+.table thead th,
+.table tbody td {
+    border-color: rgba(255,255,255,0.08);
+    color: #eef0fb;
+}
+.form-control,
+.form-select,
+textarea.form-control {
+    background: #101526;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    min-height: 48px;
+}
+textarea.form-control {
+    min-height: 120px;
+}
+.form-control:focus,
+.form-select:focus {
+    background: #101526;
+    color: var(--text);
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 0.2rem rgba(106, 76, 255, 0.2);
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border: none;
+}
+.hero-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    border: 1px dashed rgba(255,255,255,0.12);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.02);
+}
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    color: var(--muted);
+}
+.footer {
+    padding: 28px 0 40px;
+    color: var(--muted);
+}
+@media (max-width: 768px) {
+    .hero-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ '/' if session_role is none else '/dashboard' }}">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>EventHub</span>
+        </a>
+        <button class="navbar-toggler btn btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navmenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                {% if session_role == 'user' %}
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('userdashboard.html') %}active{% endif %}" href="/UserDashboard/userdashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('browse_event.html') %}active{% endif %}" href="/UserDashboard/browse_event.html">Browse Events</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('mybooking.html') or request.path.endswith('Regiesterevent.html') %}active{% endif %}" href="/UserDashboard/mybooking.html">My Bookings</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('viewprofile.html') or request.path.endswith('EditProfile.html') %}active{% endif %}" href="/UserDashboard/viewprofile.html">Profile</a></li>
+                {% elif session_role == 'organizer' %}
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('Organizerdashboard.html') %}active{% endif %}" href="/Oragnizer/Organizerdashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('myevent.html') or request.path.endswith('edit_event.html') %}active{% endif %}" href="/Oragnizer/myevent.html">My Events</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('Create_event.html') %}active{% endif %}" href="/Oragnizer/Create_event.html">Create Event</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('ViewAnalytic.html') %}active{% endif %}" href="/Oragnizer/ViewAnalytic.html">Analytics</a></li>
+                {% elif session_role == 'admin' %}
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('admindashboard.html') %}active{% endif %}" href="/Admindashboard/admindashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('users.html') %}active{% endif %}" href="/Admindashboard/users.html">Users</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('events.html') %}active{% endif %}" href="/Admindashboard/events.html">Events</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path.endswith('approve_events.html') %}active{% endif %}" href="/Admindashboard/approve_events.html">Approvals</a></li>
+                {% endif %}
+                {% if session_role %}
+                <li class="nav-item ms-lg-2"><a class="btn btn-primary rounded-pill px-4" href="/logout">Logout</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="page-shell">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="mb-4">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} mb-2">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>EventHub backend-driven dashboard</span>
+        <span>&copy; 2026 EventHub</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "base_dashboard.html" %}
+{% block title %}My Events{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">My Events</h1>
+        <p class="text-muted mb-0">Every event below is loaded from the backend.</p>
+    </div>
+    <a class="btn btn-primary" href="/Oragnizer/Create_event.html">Create Event</a>
+</div>
+
+{% if events %}
+<div class="row g-4">
+    {% for event in events %}
+    <div class="col-lg-6">
+        <div class="content-card h-100">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                    <h3 class="h5 mb-1">{{ event.title }}</h3>
+                    <p class="text-muted mb-0">{{ event.category }} · {{ event.location }}</p>
+                </div>
+                <span class="badge {% if event.status == 'approved' %}bg-success{% elif event.status == 'pending' %}bg-warning text-dark{% else %}bg-danger{% endif %}">{{ event.status|title }}</span>
+            </div>
+            <p class="mb-1"><i class="fa-regular fa-calendar me-2"></i>{{ event.event_date|format_date }}</p>
+            <p class="mb-1"><i class="fa-regular fa-clock me-2"></i>{{ event.event_time|format_time }}</p>
+            <p class="mb-1"><i class="fa-solid fa-user-group me-2"></i>{{ event.attendee_count }} attendees</p>
+            <p class="mb-3"><i class="fa-solid fa-indian-rupee-sign me-2"></i>{{ '%.2f'|format(event.ticket_price) }}</p>
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary" href="/Oragnizer/edit_event.html?event={{ event.id }}">Edit</a>
+                <form method="POST" action="/Oragnizer/delete_event/{{ event.id }}">
+                    <button class="btn btn-outline-light" type="submit">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fa-regular fa-calendar-plus"></i>
+    <h3 class="h5">No events yet</h3>
+    <p class="text-muted">Create an event to populate this page from the database.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">Registered Users</h1>
+        <p class="text-muted mb-0">Live user list from the `users` table.</p>
+    </div>
+</div>
+
+<div class="table-card">
+    {% if users %}
+    <div class="table-responsive">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Phone</th>
+                    <th>Bookings</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td><span class="badge badge-soft text-capitalize">{{ user.role }}</span></td>
+                    <td>{{ user.phone or '-' }}</td>
+                    <td>{{ user.booking_count }}</td>
+                    <td>{{ user.created_at|format_datetime }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-regular fa-user"></i>
+        <h3 class="h5">No users found</h3>
+        <p class="text-muted mb-0">New registrations will appear here.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

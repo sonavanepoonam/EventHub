@@ -1,0 +1,49 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Manage Events{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">All Events</h1>
+        <p class="text-muted mb-0">A complete backend view across organizer submissions and approvals.</p>
+    </div>
+</div>
+
+<div class="table-card">
+    {% if events %}
+    <div class="table-responsive">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Organizer</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Attendees</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.id }}</td>
+                    <td>{{ event.title }}</td>
+                    <td>{{ event.organizer_name }}</td>
+                    <td>{{ event.event_date|format_date }} {{ event.event_time|format_time }}</td>
+                    <td>{{ event.location }}</td>
+                    <td>{{ event.attendee_count }}</td>
+                    <td><span class="badge {% if event.status == 'approved' %}bg-success{% elif event.status == 'pending' %}bg-warning text-dark{% else %}bg-danger{% endif %}">{{ event.status|title }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-regular fa-calendar"></i>
+        <h3 class="h5">No events found</h3>
+        <p class="text-muted mb-0">Organizer-created events will appear here.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

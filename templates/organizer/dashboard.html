@@ -1,0 +1,55 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Organizer Dashboard{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">Welcome back, {{ user.full_name }}</h1>
+        <p class="text-muted mb-0">Your event portfolio is now powered by backend data.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="/Oragnizer/Create_event.html">Create Event</a>
+        <a class="btn btn-outline-light" href="/Oragnizer/ViewAnalytic.html">View Analytics</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Total Events</div><div class="stat-value">{{ stats.total_events }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Active Events</div><div class="stat-value">{{ stats.active_events }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Revenue</div><div class="stat-value">Rs. {{ '%.0f'|format(stats.revenue) }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Attendees</div><div class="stat-value">{{ stats.attendees }}</div></div></div>
+</div>
+
+{% if active_events %}
+<div class="row g-4">
+    {% for event in active_events %}
+    <div class="col-lg-6">
+        <div class="content-card h-100">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                    <h3 class="h5 mb-1">{{ event.title }}</h3>
+                    <p class="text-muted mb-0">{{ event.category }} · {{ event.location }}</p>
+                </div>
+                <span class="badge {% if event.status == 'approved' %}bg-success{% elif event.status == 'pending' %}bg-warning text-dark{% else %}bg-danger{% endif %}">{{ event.status|title }}</span>
+            </div>
+            <p class="mb-1"><i class="fa-regular fa-calendar me-2"></i>{{ event.event_date|format_date }}</p>
+            <p class="mb-1"><i class="fa-regular fa-clock me-2"></i>{{ event.event_time|format_time }}</p>
+            <p class="mb-1"><i class="fa-solid fa-user-group me-2"></i>{{ event.attendee_count }} attendees</p>
+            <p class="mb-3"><i class="fa-solid fa-indian-rupee-sign me-2"></i>{{ '%.2f'|format(event.ticket_price) }}</p>
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary" href="/Oragnizer/edit_event.html?event={{ event.id }}">Edit</a>
+                <form method="POST" action="/Oragnizer/delete_event/{{ event.id }}">
+                    <button class="btn btn-outline-light" type="submit">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fa-regular fa-calendar-plus"></i>
+    <h3 class="h5">No events created yet</h3>
+    <p class="text-muted">Create your first event and it will flow through admin approval automatically.</p>
+</div>
+{% endif %}
+{% endblock %}

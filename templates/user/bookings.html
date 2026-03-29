@@ -1,0 +1,41 @@
+{% extends "base_dashboard.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">My Bookings</h1>
+        <p class="text-muted mb-0">This list is generated from the `bookings` table.</p>
+    </div>
+    <a class="btn btn-primary" href="/UserDashboard/browse_event.html">Book Another Event</a>
+</div>
+
+{% if bookings %}
+<div class="row g-4">
+    {% for booking in bookings %}
+    <div class="col-lg-6">
+        <div class="event-card h-100">
+            <img src="{{ booking.banner_url or 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80' }}" alt="{{ booking.title }}">
+            <div class="event-card-body">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                    <h3 class="h5 mb-0">{{ booking.title }}</h3>
+                    <span class="badge {% if booking.status == 'confirmed' %}bg-success{% else %}bg-secondary{% endif %}">{{ booking.status|title }}</span>
+                </div>
+                <p class="text-muted mb-3">{{ booking.category }} by {{ booking.organizer_name }}</p>
+                <p class="mb-1"><i class="fa-solid fa-location-dot me-2"></i>{{ booking.location }}</p>
+                <p class="mb-1"><i class="fa-regular fa-calendar me-2"></i>{{ booking.event_date|format_date }}</p>
+                <p class="mb-1"><i class="fa-regular fa-clock me-2"></i>{{ booking.event_time|format_time }}</p>
+                <p class="mb-1"><i class="fa-solid fa-indian-rupee-sign me-2"></i>{{ '%.2f'|format(booking.ticket_price) }}</p>
+                <p class="mb-0 text-muted"><small>Booked on {{ booking.created_at|format_datetime }}</small></p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fa-regular fa-calendar-xmark"></i>
+    <h3 class="h5">No bookings yet</h3>
+    <p class="text-muted">Once you register for an event, it will appear here automatically.</p>
+</div>
+{% endif %}
+{% endblock %}

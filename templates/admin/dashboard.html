@@ -1,0 +1,74 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">System Overview</h1>
+        <p class="text-muted mb-0">Everything here is generated from users, events, and bookings.</p>
+    </div>
+    <a class="btn btn-primary" href="/Admindashboard/approve_events.html">Review Pending Events</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Total Users</div><div class="stat-value">{{ stats.total_users }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Active Events</div><div class="stat-value">{{ stats.active_events }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Total Bookings</div><div class="stat-value">{{ stats.total_bookings }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">System Activity</div><div class="stat-value">{{ stats.system_activity }}%</div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="table-card">
+            <h2 class="h4 mb-3">Pending Events</h2>
+            {% if pending_events %}
+            <div class="table-responsive">
+                <table class="table table-dark mb-0">
+                    <thead><tr><th>Event</th><th>Organizer</th><th>Date</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for event in pending_events %}
+                        <tr>
+                            <td>{{ event.title }}</td>
+                            <td>{{ event.organizer_name }}</td>
+                            <td>{{ event.event_date|format_date }}</td>
+                            <td><span class="badge bg-warning text-dark">{{ event.status|title }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fa-regular fa-circle-check"></i>
+                <h3 class="h5">No pending events</h3>
+                <p class="text-muted mb-0">There is nothing waiting for approval right now.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="table-card">
+            <h2 class="h4 mb-3">Recent Users</h2>
+            {% if recent_users %}
+            {% for user in recent_users %}
+            <div class="content-card mb-3">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                        <h3 class="h6 mb-1">{{ user.full_name }}</h3>
+                        <p class="text-muted mb-1">{{ user.email }}</p>
+                        <small class="text-muted">{{ user.created_at|format_datetime }}</small>
+                    </div>
+                    <span class="badge badge-soft text-capitalize">{{ user.role }}</span>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <i class="fa-regular fa-user"></i>
+                <h3 class="h5">No users yet</h3>
+                <p class="text-muted mb-0">Registered users will appear here automatically.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Approve Events{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">Approve Events</h1>
+        <p class="text-muted mb-0">Pending organizer submissions waiting for admin review.</p>
+    </div>
+</div>
+
+{% if pending_events %}
+<div class="row g-4">
+    {% for event in pending_events %}
+    <div class="col-lg-6">
+        <div class="content-card h-100">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                    <h3 class="h5 mb-1">{{ event.title }}</h3>
+                    <p class="text-muted mb-0">By {{ event.organizer_name }} · {{ event.category }}</p>
+                </div>
+                <span class="badge bg-warning text-dark">Pending</span>
+            </div>
+            <p class="mb-2">{{ event.description[:140] }}{% if event.description|length > 140 %}...{% endif %}</p>
+            <p class="mb-1"><i class="fa-solid fa-location-dot me-2"></i>{{ event.location }}</p>
+            <p class="mb-1"><i class="fa-regular fa-calendar me-2"></i>{{ event.event_date|format_date }}</p>
+            <p class="mb-1"><i class="fa-regular fa-clock me-2"></i>{{ event.event_time|format_time }}</p>
+            <p class="mb-3"><i class="fa-solid fa-indian-rupee-sign me-2"></i>{{ '%.2f'|format(event.ticket_price) }}</p>
+            <div class="d-flex gap-2">
+                <form method="POST" action="/admin/events/{{ event.id }}/approve">
+                    <button class="btn btn-success" type="submit">Approve</button>
+                </form>
+                <form method="POST" action="/admin/events/{{ event.id }}/reject">
+                    <button class="btn btn-outline-light" type="submit">Reject</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fa-regular fa-circle-check"></i>
+    <h3 class="h5">No events waiting for approval</h3>
+    <p class="text-muted mb-0">New organizer events will appear here automatically.</p>
+</div>
+{% endif %}
+{% endblock %}

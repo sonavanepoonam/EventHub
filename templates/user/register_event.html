@@ -1,0 +1,38 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Register Event{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="content-card">
+            <h1 class="h3 mb-3">Register For An Event</h1>
+            <form method="POST" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input class="form-control" type="text" name="attendee_name" value="{{ user.full_name }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email Address</label>
+                    <input class="form-control" type="email" name="attendee_email" value="{{ user.email }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone Number</label>
+                    <input class="form-control" type="text" name="phone" value="{{ user.phone or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Select Event</label>
+                    <select class="form-select" name="event_id" required>
+                        <option value="">Choose an approved event</option>
+                        {% for event in events %}
+                        <option value="{{ event.id }}" {% if selected_event_id == event.id %}selected{% endif %}>{{ event.title }} - {{ event.event_date|format_date }} - {{ event.location }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 d-flex gap-2">
+                    <button class="btn btn-primary" type="submit">Confirm Booking</button>
+                    <a class="btn btn-outline-light" href="/UserDashboard/browse_event.html">Back To Events</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

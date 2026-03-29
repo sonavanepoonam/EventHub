@@ -1,0 +1,28 @@
+{% extends "base_dashboard.html" %}
+{% block title %}{{ 'Create Event' if mode == 'create' else 'Edit Event' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="content-card">
+            <div class="hero-row">
+                <div>
+                    <h1 class="h3 mb-1">{{ 'Create New Event' if mode == 'create' else 'Edit Event' }}</h1>
+                    <p class="text-muted mb-0">Event details are stored in the `events` table.</p>
+                </div>
+                <a class="btn btn-outline-light" href="/Oragnizer/myevent.html">Back To My Events</a>
+            </div>
+            <form method="POST" class="row g-3">
+                <div class="col-md-6"><label class="form-label">Title</label><input class="form-control" type="text" name="title" value="{{ event.title if event else '' }}" required></div>
+                <div class="col-md-6"><label class="form-label">Category</label><input class="form-control" type="text" name="category" value="{{ event.category if event else '' }}" placeholder="Conference, Workshop, Concert" required></div>
+                <div class="col-md-6"><label class="form-label">Event Date</label><input class="form-control" type="date" name="event_date" value="{{ event.event_date|input_date if event else '' }}" required></div>
+                <div class="col-md-6"><label class="form-label">Event Time</label><input class="form-control" type="time" name="event_time" value="{{ event.event_time|input_time if event else '' }}" required></div>
+                <div class="col-md-6"><label class="form-label">Location</label><input class="form-control" type="text" name="location" value="{{ event.location if event else '' }}" required></div>
+                <div class="col-md-6"><label class="form-label">Ticket Price</label><input class="form-control" type="number" step="0.01" min="0" name="ticket_price" value="{{ event.ticket_price if event else '0' }}" required></div>
+                <div class="col-12"><label class="form-label">Banner URL</label><input class="form-control" type="url" name="banner_url" value="{{ event.banner_url if event else '' }}" placeholder="Paste image URL or leave blank for default"></div>
+                <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description" required>{{ event.description if event else '' }}</textarea></div>
+                <div class="col-12"><button class="btn btn-primary" type="submit">{{ 'Create Event' if mode == 'create' else 'Save And Resubmit' }}</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

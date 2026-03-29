@@ -1,0 +1,45 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Browse Events{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">Browse Events</h1>
+        <p class="text-muted mb-0">Search live approved events from the database.</p>
+    </div>
+    <form class="d-flex gap-2" method="GET">
+        <input class="form-control" type="text" name="q" placeholder="Search title, location, category" value="{{ search }}">
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+</div>
+
+{% if events %}
+<div class="row g-4">
+    {% for event in events %}
+    <div class="col-lg-4 col-md-6">
+        <div class="event-card h-100">
+            <img src="{{ event.banner_url or 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80' }}" alt="{{ event.title }}">
+            <div class="event-card-body">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                    <h3 class="h5 mb-0">{{ event.title }}</h3>
+                    <span class="badge badge-soft">{{ event.category }}</span>
+                </div>
+                <p class="text-muted mb-3">{{ event.description[:120] }}{% if event.description|length > 120 %}...{% endif %}</p>
+                <p class="mb-1"><i class="fa-solid fa-user-group me-2"></i>By {{ event.organizer_name }}</p>
+                <p class="mb-1"><i class="fa-solid fa-location-dot me-2"></i>{{ event.location }}</p>
+                <p class="mb-1"><i class="fa-regular fa-calendar me-2"></i>{{ event.event_date|format_date }}</p>
+                <p class="mb-1"><i class="fa-regular fa-clock me-2"></i>{{ event.event_time|format_time }}</p>
+                <p class="mb-3"><i class="fa-solid fa-ticket me-2"></i>Rs. {{ '%.2f'|format(event.ticket_price) }}</p>
+                <a class="btn btn-primary w-100" href="/UserDashboard/event_register.html?event={{ event.id }}">Register</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <h3 class="h5">No events found</h3>
+    <p class="text-muted mb-0">Try a different search, or wait for organizers to publish new events.</p>
+</div>
+{% endif %}
+{% endblock %}

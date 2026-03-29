@@ -1,0 +1,56 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Organizer Analytics{% endblock %}
+{% block content %}
+<div class="hero-row">
+    <div>
+        <h1 class="h2 mb-1">Event Analytics</h1>
+        <p class="text-muted mb-0">Live organizer totals from events and bookings.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Total Events</div><div class="stat-value">{{ stats.total_events }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Attendees</div><div class="stat-value">{{ stats.attendees }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Revenue</div><div class="stat-value">Rs. {{ '%.0f'|format(stats.revenue) }}</div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="text-muted">Active Events</div><div class="stat-value">{{ stats.active_events }}</div></div></div>
+</div>
+
+<div class="table-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Event Performance</h2>
+        <span class="text-muted">Ranked by attendee count</span>
+    </div>
+    {% if performance %}
+    <div class="table-responsive">
+        <table class="table table-dark align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Status</th>
+                    <th>Price</th>
+                    <th>Attendees</th>
+                    <th>Revenue</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in performance %}
+                <tr>
+                    <td>{{ row.title }}</td>
+                    <td><span class="badge {% if row.status == 'approved' %}bg-success{% elif row.status == 'pending' %}bg-warning text-dark{% else %}bg-danger{% endif %}">{{ row.status|title }}</span></td>
+                    <td>Rs. {{ '%.2f'|format(row.ticket_price) }}</td>
+                    <td>{{ row.attendees }}</td>
+                    <td>Rs. {{ '%.2f'|format(row.revenue) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3 class="h5">No analytics yet</h3>
+        <p class="text-muted mb-0">Create events and receive bookings to see analytics here.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
